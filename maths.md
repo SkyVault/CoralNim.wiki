@@ -26,6 +26,13 @@ Mat2 = object {.union.}
   a*: Mat2Ar
 ```
 
+## Constants
+```nim
+DEGTORAD = 0.0174532925199433
+```
+```nim
+RADTODEG = 57.29577951308232
+```
 
 ## Procedures
 ```nim

@@ -23,6 +23,7 @@ Region = object
   x, y, width, height: in
 ```
 
+## Constants
 
 ## Procedures
 ```nim

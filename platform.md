@@ -6,6 +6,7 @@ ContextSettings = object
   core*: boo
 ```
 
+## Constants
 
 ## Procedures
 ```nim

@@ -9,6 +9,7 @@ Audio = ref object
   playbackPosForPause: floa
 ```
 
+## Constants
 
 ## Procedures
 ```nim

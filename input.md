@@ -57,6 +57,7 @@ InputManager = ref object
   keyMap: Table[int, KeyState
 ```
 
+## Constants
 
 ## Procedures
 ```nim

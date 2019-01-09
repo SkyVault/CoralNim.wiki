@@ -43,7 +43,7 @@ def generateMarkdownFromJsondoc(jsonData, outfile):
         else:
             print(f"Unsupported sk type: {type_}")
 
-    out = f"# {name}\n{types}\n\n{procs}\n{templates}"
+    out = f"# {name}\n{types}\n{consts}\n{procs}\n{templates}"
 
     with open(f"./{outfile}", "w") as f:
         f.write(out)

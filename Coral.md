@@ -7,6 +7,7 @@ Clock = object
   last: floa
 ```
 
+## Constants
 
 ## Procedures
 ```nim
