@@ -1,11 +1,13 @@
 # maths
 
 ## Types
+3 unit vector type
 ```nim
 Vec3 = ref object
   x*, y*, z*: float32
 
 ```
+2 unit vector type
 ```nim
 Vec2 = ref object
   x*, y*: float32
@@ -35,6 +37,7 @@ Mat2 = object {.union.}
 ```nim
 proc newVec3(x: float = 0; y: float = 0; z: float = 0): Vec3 {.raises: [], tags: [].}
 ```
+Returns a zeroed vector with the y coordinate set to one
 ```nim
 proc Vec3Up(): Vec3 {.raises: [], tags: [].}
 ```

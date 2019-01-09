@@ -1,6 +1,7 @@
 # art
 
 ## Types
+Represents a 2d vertice for the shapes we draw,
 ```nim
 Vertex = ref object
   position*: (float, float)
