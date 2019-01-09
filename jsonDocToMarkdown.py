@@ -17,13 +17,13 @@ def generateMarkdownFromJsondoc(jsonData, outfile):
         type_ = entry["type"]
 
         if type_ == "skType":
-            types += f"```nim\n{entry['code']}\n```\n"
+            types += f"`{entry['code']}`\n"
         elif type_ == "skProc":
-            procs += f"```nim\n{entry['code']}\n```\n"
+            procs += f"`{entry['code']}`\n"
         elif type_ == "skTemplate":
-            templates += f"```nim\n{entry['code']}\n```\n"
+            templates += f"`{entry['code']}`\n"
         elif type_ == "skConst":
-            consts += f"```nim\n{entry['code']}\n```\n"
+            consts += f"`{entry['code']}`\n"
         else:
             print(f"Unsupported sk type: {type_}")
 
