@@ -5,21 +5,21 @@
     printf "%s\n" $fname
  done
 
-nim doc2 ../Coral/src/Coral.nim
-nim doc2 ../Coral/src/Coralpkg/input.nim
-nim doc2 ../Coral/src/Coralpkg/cgl.nim
-nim doc2 ../Coral/src/Coralpkg/platform.nim
-nim doc2 ../Coral/src/Coralpkg/audio.nim
-nim doc2 ../Coral/src/Coralpkg/art.nim
-nim doc2 ../Coral/src/Coralpkg/maths.nim
+# nim doc2 ../Coral/src/Coral.nim
+# nim doc2 ../Coral/src/Coralpkg/input.nim
+# nim doc2 ../Coral/src/Coralpkg/cgl.nim
+# nim doc2 ../Coral/src/Coralpkg/platform.nim
+# nim doc2 ../Coral/src/Coralpkg/audio.nim
+# nim doc2 ../Coral/src/Coralpkg/art.nim
+# nim doc2 ../Coral/src/Coralpkg/maths.nim
 
-# nim jsondoc ../Coral/src/Coral.nim
-# nim jsondoc ../Coral/src/Coralpkg/input.nim
-# nim jsondoc ../Coral/src/Coralpkg/cgl.nim
-# nim jsondoc ../Coral/src/Coralpkg/platform.nim
-# nim jsondoc ../Coral/src/Coralpkg/audio.nim
-# nim jsondoc ../Coral/src/Coralpkg/art.nim
-# nim jsondoc ../Coral/src/Coralpkg/maths.nim
+nim jsondoc ../Coral/src/Coral.nim
+nim jsondoc ../Coral/src/Coralpkg/input.nim
+nim jsondoc ../Coral/src/Coralpkg/cgl.nim
+nim jsondoc ../Coral/src/Coralpkg/platform.nim
+nim jsondoc ../Coral/src/Coralpkg/audio.nim
+nim jsondoc ../Coral/src/Coralpkg/art.nim
+nim jsondoc ../Coral/src/Coralpkg/maths.nim
 
 rm *html
 rm *json
