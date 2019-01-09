@@ -1,10 +1,12 @@
 # input
 
 ## Types
-```nim ControlerNumber {.pure.} = enum
+```nim
+ControlerNumber {.pure.} = enum
   One = 1, Two, Three, Four
 ```
-```nim Key {.pure.} = enum
+```nim
+Key {.pure.} = enum
   Unknown = keyUnknown, Space = keySpace, Apostrophe = keyApostrophe, Comma = keyComma,
   Minus = keyMinus, Period = keyPeriod, Slash = keySlash, Num0 = key0, Num1 = key1,
   Num2 = key2, Num3 = key3, Num4 = key4, Num5 = key5, Num6 = key6, Num7 = key7, Num8 = key8,
@@ -31,21 +33,26 @@
   RightShift = keyRightShift, RightControl = keyRightControl, RightAlt = keyRightAlt,
   RightSuper = keyRightSuper, Menu = keyMenu
 ```
-```nim KeyState = ref object of RootObj
+```nim
+KeyState = ref object of RootObj
   state, last: int
 
 ```
-```nim MouseState = ref object of KeyState
+```nim
+MouseState = ref object of KeyState
 ```
-```nim ButtonState = ref object of KeyState
+```nim
+ButtonState = ref object of KeyState
 ```
-```nim ControllerState = ref object
+```nim
+ControllerState = ref object
   A, B, X, Y: ButtonState
   Start, Select: ButtonState
   LTrigger, RTrigger, LShoulder, RShoulder: ButtonState
 
 ```
-```nim InputManager = ref object
+```nim
+InputManager = ref object
   mouseX, mouseY: float64
   lastMouseX, lastMouseY: float
   lastNumberOfControllers: int
@@ -56,48 +63,69 @@
 
 
 ## Procedures
-```nim proc newKeyState(state = 0; last = 0): KeyState {.raises: [], tags: [].}
+```nim
+proc newKeyState(state = 0; last = 0): KeyState {.raises: [], tags: [].}
 ```
-```nim proc mouseX(input: InputManager): float {.raises: [], tags: [].}
+```nim
+proc mouseX(input: InputManager): float {.raises: [], tags: [].}
 ```
-```nim proc mouseY(input: InputManager): float {.raises: [], tags: [].}
+```nim
+proc mouseY(input: InputManager): float {.raises: [], tags: [].}
 ```
-```nim proc mousePos(input: InputManager): (float, float) {.raises: [], tags: [].}
+```nim
+proc mousePos(input: InputManager): (float, float) {.raises: [], tags: [].}
 ```
-```nim proc mouseDeltaX(input: InputManager): float {.raises: [], tags: [].}
+```nim
+proc mouseDeltaX(input: InputManager): float {.raises: [], tags: [].}
 ```
-```nim proc mouseDeltaY(input: InputManager): float {.raises: [], tags: [].}
+```nim
+proc mouseDeltaY(input: InputManager): float {.raises: [], tags: [].}
 ```
-```nim proc mouseDeltaPos(input: InputManager): (float, float) {.raises: [], tags: [].}
+```nim
+proc mouseDeltaPos(input: InputManager): (float, float) {.raises: [], tags: [].}
 ```
-```nim proc isMouseLeftDown(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseLeftDown(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseLeftUp(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseLeftUp(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseRightDown(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseRightDown(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseRightUp(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseRightUp(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseLeftPressed(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseLeftPressed(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseLeftReleased(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseLeftReleased(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseRightPressed(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseRightPressed(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isMouseRightReleased(input: InputManager): bool {.raises: [], tags: [].}
+```nim
+proc isMouseRightReleased(input: InputManager): bool {.raises: [], tags: [].}
 ```
-```nim proc isKeyDown(input: InputManager; key: Key): bool {.raises: [], tags: [].}
+```nim
+proc isKeyDown(input: InputManager; key: Key): bool {.raises: [], tags: [].}
 ```
-```nim proc isKeyUp(input: InputManager; key: Key): bool {.raises: [], tags: [].}
+```nim
+proc isKeyUp(input: InputManager; key: Key): bool {.raises: [], tags: [].}
 ```
-```nim proc isKeyReleased(input: InputManager; key: Key): bool {.raises: [], tags: [].}
+```nim
+proc isKeyReleased(input: InputManager; key: Key): bool {.raises: [], tags: [].}
 ```
-```nim proc isKeyPressed(input: InputManager; key: Key): bool {.raises: [], tags: [].}
+```nim
+proc isKeyPressed(input: InputManager; key: Key): bool {.raises: [], tags: [].}
 ```
-```nim proc update() {.raises: [], tags: [].}
+```nim
+proc update() {.raises: [], tags: [].}
 ```
 
 
 ## Templates
-```nim template Input(): auto
+```nim
+template Input(): auto
 ```
