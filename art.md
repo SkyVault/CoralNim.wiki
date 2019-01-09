@@ -1,16 +1,13 @@
 # art
-
 ## Types
-Represents a 2d vertice for the shapes we draw,
 ```nim
+##Represents a 2d vertice for the shapes we draw,
 Vertex = ref object
-  position*: (float, float)
-
+  position*: (float, float
 ```
 ```nim
 Renderer = ref object
-  rectBuffers: (GLuint, GLuint)
-
+  rectBuffers: (GLuint, GLuint
 ```
 
 
@@ -64,7 +61,6 @@ proc beginArt() {.raises: [Exception], tags: [RootEffect].}
 ```nim
 proc flushArt() {.raises: [Exception, KeyError], tags: [RootEffect].}
 ```
-
 
 ## Templates
 ```nim

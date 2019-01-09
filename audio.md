@@ -1,5 +1,4 @@
 # audio
-
 ## Types
 ```nim
 AudioMixer = ref object
@@ -7,8 +6,7 @@ AudioMixer = ref object
 ```nim
 Audio = ref object
   sound: Sound
-  playbackPosForPause: float
-
+  playbackPosForPause: floa
 ```
 
 
@@ -71,6 +69,5 @@ proc playbackPosition(audio: Audio): float {.raises: [], tags: [].}
 ```nim
 proc playbackPosition=(audio: Audio; val: float) {.raises: [], tags: [].}
 ```
-
 
 ## Templates

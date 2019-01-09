@@ -16,27 +16,34 @@ def generateMarkdownFromJsondoc(jsonData, outfile):
 
     for entry in entries:
         type_ = entry["type"]
+        desc_ = ""
+        code_ = ""
+
+        if 'description' in entry:
+            desc_ = f"##{entry['description']}\n"
+
+        if 'code' in entry:
+            code_ = f"{entry['code']}"
+
+        if code_.endswith('\n'):
+            code_ = code_[:len(code_)-2]
 
         if type_ == "skType":
-            if 'description' in entry:
-                types += f"{entry['description']}\n"
-            types += f"```nim\n{entry['code']}\n```\n"
+            types += f"```nim\n{desc_}{code_}\n```\n"
+
         elif type_ == "skProc":
-            if 'description' in entry:
-                procs += f"{entry['description']}\n"
-            procs += f"```nim\n{entry['code']}\n```\n"
+            procs += f"```nim\n{desc_}{code_}\n```\n"
+
         elif type_ == "skTemplate":
-            if 'description' in entry:
-                templates += f"{entry['description']}\n"
-            templates += f"```nim\n{entry['code']}\n```\n"
+            templates += f"```nim\n{desc_}{code_}\n```\n"
+
         elif type_ == "skConst":
-            if 'description' in entry:
-                consts += f"{entry['description']}\n"
-            consts += f"```nim\n{entry['code']}\n```\n"
+            consts += f"```nim\n{desc_}{code_}\n```\n"
+
         else:
             print(f"Unsupported sk type: {type_}")
 
-    out = f"# {name}\n\n{types}\n\n{procs}\n\n{templates}"
+    out = f"# {name}\n{types}\n\n{procs}\n{templates}"
 
     with open(f"./{outfile}", "w") as f:
         f.write(out)

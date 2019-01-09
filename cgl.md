@@ -1,17 +1,14 @@
 # cgl
-
 ## Types
 ```nim
 Color = object
-  r*, g*, b*, a*: float
-
+  r*, g*, b*, a*: floa
 ```
 ```nim
 Image = object
   id: GLuint
   width, height: int
-  format: Format
-
+  format: Forma
 ```
 ```nim
 Filter = enum
@@ -23,8 +20,7 @@ Format = enum
 ```
 ```nim
 Region = object
-  x, y, width, height: int
-
+  x, y, width, height: in
 ```
 
 
@@ -151,7 +147,6 @@ proc clearColorAndDepthBuffers(clearColor = (0.0, 0.0, 0.0, 1.0)) {.
 proc clearColorDepthAndStencilBuffers(clearColor = (0.0, 0.0, 0.0, 1.0)) {.
     raises: [Exception], tags: [RootEffect].}
 ```
-
 
 ## Templates
 ```nim

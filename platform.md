@@ -1,11 +1,9 @@
 # platform
-
 ## Types
 ```nim
 ContextSettings = object
   minorVersion*, majorVersion*: int
-  core*: bool
-
+  core*: boo
 ```
 
 
@@ -40,7 +38,6 @@ proc getTime(): float {.raises: [], tags: [].}
 ```nim
 proc update() {.raises: [], tags: [].}
 ```
-
 
 ## Templates
 ```nim

@@ -1,12 +1,10 @@
 # Coral
-
 ## Types
 ```nim
 Clock = object
   deltaTime*, framesPerSecond*, timer*: float
   ticks*: int64
-  last: float
-
+  last: floa
 ```
 
 
@@ -28,7 +26,6 @@ proc quitGame() {.raises: [], tags: [].}
 ```nim
 proc updateGame(): bool {.raises: [], tags: [].}
 ```
-
 
 ## Templates
 ```nim

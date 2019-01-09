@@ -1,5 +1,4 @@
 # input
-
 ## Types
 ```nim
 ControlerNumber {.pure.} = enum
@@ -35,8 +34,7 @@ Key {.pure.} = enum
 ```
 ```nim
 KeyState = ref object of RootObj
-  state, last: int
-
+  state, last: in
 ```
 ```nim
 MouseState = ref object of KeyState
@@ -48,8 +46,7 @@ ButtonState = ref object of KeyState
 ControllerState = ref object
   A, B, X, Y: ButtonState
   Start, Select: ButtonState
-  LTrigger, RTrigger, LShoulder, RShoulder: ButtonState
-
+  LTrigger, RTrigger, LShoulder, RShoulder: ButtonStat
 ```
 ```nim
 InputManager = ref object
@@ -57,8 +54,7 @@ InputManager = ref object
   lastMouseX, lastMouseY: float
   lastNumberOfControllers: int
   mouseLeft, mouseRight: MouseState
-  keyMap: Table[int, KeyState]
-
+  keyMap: Table[int, KeyState
 ```
 
 
@@ -123,7 +119,6 @@ proc isKeyPressed(input: InputManager; key: Key): bool {.raises: [], tags: [].}
 ```nim
 proc update() {.raises: [], tags: [].}
 ```
-
 
 ## Templates
 ```nim
