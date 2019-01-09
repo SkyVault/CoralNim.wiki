@@ -1,0 +1,41 @@
+import os, json
+
+def generateMarkdownFromJsondoc(jsonData, outfile):
+    nimbleModule = (jsonData["nimble"])
+
+    name = outfile.split('.md')[0]
+
+    # TODO(Dustin): Support macros
+
+    types = f"## Types\n"
+    procs = f"## Procs\n"
+    templates = f"## Templates\n"
+
+    entries = jsonData["entries"]
+    for entry in entries: 
+        type_ = entry["type"]
+
+        if type_ == "skType":
+            types += f"{entry['code']}\n"
+        elif type_ == "skProcs":
+            procs += f"{entry['code']}\n"
+        elif type_ == "skTemplates":
+            templates += f"{entry['code']}\n"
+
+    out = f"# {name}\n\n{types}\n\n{procs}\n\n{templates}"
+
+    with open(f"./{outfile}", "w") as f:
+        f.write(out)
+
+if __name__=="__main__":
+    for file in os.listdir("."):
+        if file.endswith(".json"):
+            dmp = None
+            with open(file, 'r') as f:
+                dmp = f.readline()
+
+            jsonData = json.loads(dmp)
+
+            outputPath = os.path.basename(file)
+            outputPath = outputPath.replace('.json', '.md')
+            generateMarkdownFromJsondoc(jsonData, outputPath)
