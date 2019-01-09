@@ -1,0 +1,17 @@
+#!/bin/bash
+
+ nimFiles=$(find ../Coral/ ! -path "*/private/*" ! -path "*/tests/*" -type f -name "*.nim")
+ echo $nimFiles | while read fname; do
+    printf "%s\n" $fname
+ done
+
+nim doc2 ../Coral/src/Coral.nim
+nim doc2 ../Coral/src/Coralpkg/input.nim
+nim doc2 ../Coral/src/Coralpkg/cgl.nim
+nim doc2 ../Coral/src/Coralpkg/platform.nim
+nim doc2 ../Coral/src/Coralpkg/audio.nim
+nim doc2 ../Coral/src/Coralpkg/art.nim
+nim doc2 ../Coral/src/Coralpkg/maths.nim
+
+mv ../Coral/src/*html .
+mv ../Coral/src/Coralpkg/*html .
