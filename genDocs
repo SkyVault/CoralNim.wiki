@@ -13,5 +13,19 @@ nim doc2 ../Coral/src/Coralpkg/audio.nim
 nim doc2 ../Coral/src/Coralpkg/art.nim
 nim doc2 ../Coral/src/Coralpkg/maths.nim
 
+# nim jsondoc ../Coral/src/Coral.nim
+# nim jsondoc ../Coral/src/Coralpkg/input.nim
+# nim jsondoc ../Coral/src/Coralpkg/cgl.nim
+# nim jsondoc ../Coral/src/Coralpkg/platform.nim
+# nim jsondoc ../Coral/src/Coralpkg/audio.nim
+# nim jsondoc ../Coral/src/Coralpkg/art.nim
+# nim jsondoc ../Coral/src/Coralpkg/maths.nim
+
+rm *html
+rm *json
+
 mv ../Coral/src/*html .
 mv ../Coral/src/Coralpkg/*html .
+
+mv ../Coral/src/*json .
+mv ../Coral/src/Coralpkg/*json .
