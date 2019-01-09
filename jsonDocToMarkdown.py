@@ -5,22 +5,27 @@ def generateMarkdownFromJsondoc(jsonData, outfile):
 
     name = outfile.split('.md')[0]
 
-    # TODO(Dustin): Support macros
+    # TODO(Dustin): Support macros, functions, destructors and methods
 
     types = f"## Types\n"
-    procs = f"## Procs\n"
+    consts = f"## Constants\n"
+    procs = f"## Procedures\n"
     templates = f"## Templates\n"
 
     entries = jsonData["entries"]
-    for entry in entries: 
+    for entry in entries:
         type_ = entry["type"]
 
         if type_ == "skType":
-            types += f"{entry['code']}\n"
-        elif type_ == "skProcs":
-            procs += f"{entry['code']}\n"
-        elif type_ == "skTemplates":
-            templates += f"{entry['code']}\n"
+            types += f"```nim\n{entry['code']}\n```\n"
+        elif type_ == "skProc":
+            procs += f"```nim\n{entry['code']}\n```\n"
+        elif type_ == "skTemplate":
+            templates += f"```nim\n{entry['code']}\n```\n"
+        elif type_ == "skConst":
+            consts += f"```nim\n{entry['code']}\n```\n"
+        else:
+            print(f"Unsupported sk type: {type_}")
 
     out = f"# {name}\n\n{types}\n\n{procs}\n\n{templates}"
 
